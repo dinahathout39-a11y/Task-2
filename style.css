@@ -1,0 +1,539 @@
+/* ========== RESET & DEFAULTS ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2d2d2d;
+    line-height: 1.6;
+    background-color: #fff;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ========== GRID SYSTEM ========== */
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+}
+
+.col-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+    padding: 0 15px;
+}
+
+.col-4 {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+    padding: 0 15px;
+}
+
+/* ========== HEADER ========== */
+.navbar {
+    position: absolute; 
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    padding: 30px 0; /* زيادة الـ padding قليلاً ليعطي مساحة مريحة كالأسلوب الأصلي */
+}
+
+.logo {
+    float: left;
+    width: 20%;
+}
+
+.logo-img {
+    max-height: 40px; /* ضبط الارتفاع ليتناسب مع أبعاد اللوجو الأبيض */
+}
+
+.nav-links {
+    float: right;
+    width: 80%;
+    text-align: right;
+}
+
+.nav-links ul {
+    list-style: none;
+}
+
+.nav-links ul li {
+    display: inline-block;
+}
+
+.nav-links ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: rgba(255, 255, 255, 0.75); /* جعل لونه أبيض شفاف خفيف ليتطابق مع الصورة */
+    text-decoration: none;
+    font-size: 14px; /* تحويل لـ px لضبط دقيق */
+    font-weight: 500; /* تقليل السمك قليلاً ليصبح رقيقاً وأنيقاً */
+    font-family: 'Roboto', sans-serif; /* تغيير الخط لخط ويب ناعم ومتناسق */
+    transition: color 0.3s ease;
+}
+
+.nav-links ul li a:hover {
+    color: #ffffff; /* عند الـ hover يصبح أبيض صريح ناصع */
+}
+
+/* ----------------------------------------------------
+   2. Hero Section (ضبط الألوان، الصورة، والـ Overlay)
+------------------------------------------------------- */
+.hero-section {
+    
+    background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=1200');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed; 
+    height: 100vh;
+    position: relative;
+}
+
+.hero-overlay {
+    /* دمج درجة بني خافتة ودافئة مع التظليل الأسود لتعطي نفس الإضاءة المحيطية بالصورة */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(40, 32, 26, 0.5)); 
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    text-align: center;
+    color: #ffffff;
+    width: 70%;
+}
+
+.hero-content .subtitle {
+    font-family: 'Playfair Display', serif; /* تغيير الخط لـ Serif كلاسيكي مائل */
+    font-size: 1.25rem;
+    font-style: italic;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-content h2 {
+    font-family: 'Playfair Display', serif; /* تغيير الخط للعنوان الضخم ليطابق الصورة */
+    font-size: 4.8rem; /* تكبير الحجم قليلاً */
+    font-weight: 400; /* جعل السُمك عادي وليس عريض جداً ليحاكي الخط الأصلي */
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.hero-content .description {
+    font-size: 1.05rem;
+    margin-bottom: 35px;
+    font-family: 'Roboto', sans-serif;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 300; /* جعل الخط خفيف وراقي */
+    line-height: 1.6;
+}
+
+
+.btn {
+    padding: 14px 32px; /* تعديل الأبعاد لتصبح مستطيلة وأنيقة */
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    text-transform: uppercase;
+    border: 1px solid transparent; /* جعل الحدود 1px لتبدو أنعم */
+    border-radius: 4px; /* إضافة انحناء بسيط جداً لحواف الأزرار */
+    cursor: pointer;
+    margin: 0 10px;
+    transition: all 0.3s ease-in-out; 
+}
+
+/* زر Learn More البني الشفاف المندمج */
+.btn-filled {
+    background-color: rgba(118, 97, 80, 0.6); /* درجة البني الدافئة الشفافة المتناسقة مع سلال المخبوزات */
+    color: #ffffff;
+    border-color: rgba(118, 97, 80, 0.7);
+}
+
+.btn-filled:hover {
+    background-color: #ffffff;
+    color: #111111;
+    border-color: #ffffff;
+    transform: translateY(-3px); /* تأثير رفع بسيط بدلاً من الـ scale لراحة العين */
+}
+
+/* زر Contact us الشفاف بحدود بيضاء رقيقة */
+.btn-outline {
+    background-color: transparent;
+    border-color: rgba(255, 255, 255, 0.8);
+    color: #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: #111111;
+    transform: translateY(-3px);
+}
+
+/* أيقونة الماوس المتحركة بـ Animation الهبوط لأسفل */
+html {
+    scroll-behavior: smooth;
+}
+.scroll-icon {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer; /* بيخلي الماوس يتحول لشكل إيد قابلة للضغط */
+    display: inline-block; 
+    text-decoration: none; 
+}
+
+.mouse-wheel {
+    width: 24px;
+    height: 38px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px; /* جعل الحواف دائرية بالكامل كالماوس */
+    position: relative;
+}
+
+/* تفعيل حركة الأنميشن للنقطة البيضاء بداخل الماوس لتتحرك لأسفل باستمرار */
+.mouse-wheel::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 8px;
+    background-color: #ffffff;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 6px;
+    border-radius: 2px;
+    animation: scrollWheelGo 1.5s infinite ease-in-out;
+}
+
+@keyframes scrollWheelGo {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, 12px); /* هبوط النقطة واختفائها تدريجياً */
+    }
+}
+/* ========== SECTION TITLE ========== */
+.section-title {
+    font-size: 36px;
+    font-weight: 300;
+    color: #4a3524;
+    margin-bottom: 25px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.sub-text {
+    font-size: 18px;
+    color: #5a4a3a;
+    margin-bottom: 50px;
+}
+
+/* ========== WHO WE ARE ========== */
+.who-we-are {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.about-img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.about-text {
+    font-size: 16px;
+    color: #5a4a3a;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+.feature-list {
+    list-style: none;
+}
+
+.feature-list li {
+    padding: 10px 0;
+    font-size: 16px;
+    color: #4a3524;
+    border-bottom: 1px solid #f0ece7;
+}
+
+.feature-list li i {
+    color: #8b6b4d;
+    width: 25px;
+    margin-right: 10px;
+}
+
+/* ========== OUR LOCATION ========== */
+.our-location {
+    padding: 80px 0;
+    background: #f8f4ef;
+}
+
+.location-img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+/* ========== OUR BAKING ========== */
+.our-baking {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.baking-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+    transition: transform 0.3s;
+}
+
+.baking-card:hover {
+    transform: translateY(-8px);
+}
+
+.baking-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.baking-card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #4a3524;
+    padding: 20px 20px 10px;
+}
+
+.baking-card p {
+    font-size: 15px;
+    color: #5a4a3a;
+    padding: 0 20px 25px;
+    line-height: 1.7;
+}
+
+/* ========== CONTACT INFO ========== */
+.contact-section {
+    padding: 80px 0;
+    background-color: var(--light-bg);
+}
+
+.contact-box-left {
+    float: left;
+    width: 50%;
+    padding-right: 40px;
+}
+
+.contact-box-right {
+    float: left;
+    width: 50%;
+}
+
+.contact-desc {
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    background-color: var(--white);
+}
+
+.contact-table td {
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    color: var(--dark-text);
+}
+
+.contact-table td i {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+.quick-form input {
+    padding: 12px;
+    width: 70%;
+    border: 1px solid #ccc;
+}
+
+.quick-form button {
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    cursor: pointer;
+}
+
+.map-wrapper {
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ========== ABOUT DETAILS (FOOTER TOP) ========== */
+.about-details {
+    padding: 60px 0;
+    background: #2d241c;
+    color: #c4b5a8;
+}
+
+.about-details h4 {
+    color: #fff;
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.about-details p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.footer-list {
+    list-style: none;
+}
+
+.footer-list li {
+    padding: 8px 0;
+    font-size: 15px;
+    border-bottom: 1px solid #3d322a;
+    color: #c4b5a8;
+}
+
+.footer-list li i {
+    color: #8b6b4d;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    background: #1f1712;
+    padding: 40px 0;
+    text-align: center;
+    color: #a09080;
+}
+
+.footer h3 {
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    display: inline-block;
+    background: #3d322a;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 50%;
+    margin: 0 5px;
+    transition: background 0.3s;
+}
+
+.social-icons a:hover {
+    background: #8b6b4d;
+}
+
+/* ========== MEDIA QUERIES ========== */
+@media (max-width: 992px) {
+    .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .col-4 {
+        flex: 0 0 50%;
+        max-width: 50%;
+        margin-bottom: 30px;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 0 12px;
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero {
+        padding: 50px 0 70px;
+    }
+
+    .col-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .btn {
+        padding: 10px 25px;
+        font-size: 14px;
+    }
+
+    .nav-links a {
+        margin: 0 8px;
+        font-size: 13px;
+    }
+}
